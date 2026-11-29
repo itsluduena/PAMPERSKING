@@ -680,18 +680,18 @@
       width: 100%;
     }
 
+    /* Lista superpuesta en toda la pantalla para que nunca se corte */
     .barrio-dropdown {
-      position: absolute;
-      bottom: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      max-height: 190px;
+      position: fixed;
+      max-height: 55vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background-color: #fff;
-      border: 2px solid var(--ink-dark);
-      border-radius: 10px;
-      box-shadow: 0 -4px 12px rgba(31, 26, 23, 0.22);
-      z-index: 1200;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(31, 26, 23, 0.38);
+      z-index: 2500;
       display: none;
     }
 
@@ -700,11 +700,11 @@
     }
 
     .barrio-option {
-      padding: 8px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       border-bottom: 1px solid #ede5d5;
@@ -715,7 +715,8 @@
       border-bottom: none;
     }
 
-    .barrio-option:hover {
+    .barrio-option:hover,
+    .barrio-option:active {
       background-color: var(--yellow-soft);
     }
 
@@ -724,16 +725,16 @@
       color: var(--ink-dark);
       border: 1.5px solid var(--ink-dark);
       border-radius: 6px;
-      padding: 1px 7px;
-      font-size: 0.78rem;
+      padding: 2px 8px;
+      font-size: 0.8rem;
       font-weight: 800;
       flex-shrink: 0;
       margin-left: 8px;
     }
 
     .barrio-no-results {
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 12px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink-muted);
       text-align: center;
@@ -829,7 +830,7 @@
       border-radius: 10px;
       font-weight: 800;
       font-size: 0.85rem;
-      z-index: 1100;
+      z-index: 3000;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -904,6 +905,9 @@
     <span class="circle-badge" id="circle-cart-count">0</span>
   </button>
 
+  <!-- LISTA DE BARRIOS SUPERPUESTA SOBRE TODA LA PANTALLA -->
+  <div class="barrio-dropdown" id="barrio-dropdown"></div>
+
   <!-- PANEL LATERAL DEL CARRITO -->
   <div class="cart-overlay" id="cart-overlay" onclick="closeCartOnBg(event)">
     <div class="cart-drawer">
@@ -934,7 +938,6 @@
                 autocomplete="off"
                 oninput="filterBarrios(this.value)"
                 onfocus="openBarrioDropdown()">
-              <div class="barrio-dropdown" id="barrio-dropdown"></div>
             </div>
 
             <!-- Barrio seleccionado -->
@@ -1414,7 +1417,37 @@
       return selectEl && selectEl.value === "Envío a domicilio";
     }
 
-    /* ================= LÓGICA DE BUSCADOR DE BARRIOS ================= */
+    /* ================= POSICIONAMIENTO SUPERPUESTO DEL BUSCADOR DE BARRIOS ================= */
+    function positionBarrioDropdown() {
+      const input = document.getElementById("barrio-search-input");
+      const dropdown = document.getElementById("barrio-dropdown");
+      if (!input || !dropdown || !dropdown.classList.contains("open")) return;
+
+      const rect = input.getBoundingClientRect();
+      const margin = 8;
+      const spaceAbove = rect.top - margin;
+      const spaceBelow = window.innerHeight - rect.bottom - margin;
+
+      dropdown.style.left = rect.left + "px";
+      dropdown.style.width = rect.width + "px";
+
+      // Si hay más espacio arriba (habitual al estar en el pie del carrito) o al menos 220px, abrir hacia arriba
+      if (spaceAbove >= 220 || spaceAbove >= spaceBelow) {
+        dropdown.style.top = "auto";
+        dropdown.style.bottom = (window.innerHeight - rect.top + 6) + "px";
+        dropdown.style.maxHeight = Math.max(140, Math.min(340, spaceAbove - 10)) + "px";
+      } else {
+        dropdown.style.bottom = "auto";
+        dropdown.style.top = (rect.bottom + 6) + "px";
+        dropdown.style.maxHeight = Math.max(140, Math.min(340, spaceBelow - 10)) + "px";
+      }
+    }
+
+    function closeBarrioDropdown() {
+      const dropdown = document.getElementById("barrio-dropdown");
+      if (dropdown) dropdown.classList.remove("open");
+    }
+
     function renderBarrioDropdown(query = "") {
       const dropdown = document.getElementById("barrio-dropdown");
       const normQuery = normalizeText(query.trim());
@@ -1443,17 +1476,19 @@
       const input = document.getElementById("barrio-search-input");
       renderBarrioDropdown(input.value);
       document.getElementById("barrio-dropdown").classList.add("open");
+      positionBarrioDropdown();
     }
 
     function filterBarrios(val) {
       renderBarrioDropdown(val);
       document.getElementById("barrio-dropdown").classList.add("open");
+      positionBarrioDropdown();
     }
 
     function selectBarrio(index) {
       selectedBarrio = BARRIOS_DATA[index];
 
-      document.getElementById("barrio-dropdown").classList.remove("open");
+      closeBarrioDropdown();
       document.getElementById("barrio-search-wrapper").style.display = "none";
 
       const badge = document.getElementById("selected-barrio-badge");
@@ -1484,12 +1519,16 @@
       updateTotalsOnly();
     }
 
-    // Cerrar desplegable de barrios si se hace clic fuera del buscador
+    // Reposicionar si cambia el tamaño de pantalla o se hace scroll en el contenedor
+    window.addEventListener("resize", positionBarrioDropdown);
+    document.getElementById("cart-footer").addEventListener("scroll", positionBarrioDropdown);
+
+    // Cerrar desplegable de barrios si se hace clic fuera del buscador y de la lista
     document.addEventListener("click", function(e) {
       const wrapper = document.getElementById("barrio-search-wrapper");
       const dropdown = document.getElementById("barrio-dropdown");
-      if (wrapper && dropdown && !wrapper.contains(e.target)) {
-        dropdown.classList.remove("open");
+      if (wrapper && dropdown && !wrapper.contains(e.target) && !dropdown.contains(e.target)) {
+        closeBarrioDropdown();
       }
     });
 
@@ -1504,6 +1543,7 @@
       } else {
         addressBox.classList.remove("visible");
         deliveryLine.style.display = "none";
+        closeBarrioDropdown();
       }
 
       updateTotalsOnly();
@@ -1634,6 +1674,7 @@
       if (cart.length === 0) {
         itemsContainer.innerHTML = `<div class="empty-cart-msg">Tu pedido está vacío.<br>¡Elegí lo que más te guste de la carta! 🍔🍕</div>`;
         footer.style.display = "none";
+        closeBarrioDropdown();
       } else {
         footer.style.display = "block";
         itemsContainer.innerHTML = cart.map((item, idx) => {
@@ -1759,7 +1800,11 @@
     }
 
     function toggleCart() {
-      document.getElementById("cart-overlay").classList.toggle("open");
+      const overlay = document.getElementById("cart-overlay");
+      overlay.classList.toggle("open");
+      if (!overlay.classList.contains("open")) {
+        closeBarrioDropdown();
+      }
     }
 
     function closeCartOnBg(e) {
