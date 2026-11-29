@@ -1004,6 +1004,7 @@
       <a href="#sec-miga" class="nav-pill">🥪 Miga & Tostados</a>
       <a href="#sec-papas" class="nav-pill">🍟 Papas</a>
       <a href="#sec-pizzas" class="nav-pill">🍕 Pizzas</a>
+      <a href="#sec-bebidas" class="nav-pill">🥤 Bebidas</a>
     </nav>
   </div>
 
@@ -1517,6 +1518,53 @@
             ]
           }
         ]
+      },
+      {
+        id: "sec-bebidas",
+        title: "Bebidas",
+        note: "Gaseosas, cervezas y aguas bien frías",
+        items: [
+          {
+            name: "Gaseosas",
+            desc: "Opciones disponibles para acompañar tu pedido.",
+            variants: [
+              { label: "1 Litro 1/2", price: 7000 },
+              { label: "1 Litro", price: 6000 },
+              { label: "Chica lata", price: 3500 }
+            ]
+          },
+          {
+            name: "Cervezas",
+            desc: "Variedades disponibles en stock.",
+            variants: [
+              { label: "Negra y Stella", price: 10000 },
+              { label: "Brahma", price: 8000 },
+              { label: "Imperial Golden", price: 9000 }
+            ]
+          },
+          {
+            name: "Cervezas chicas",
+            desc: "Consultá disponibilidad y variedades al momento de pedir.",
+            variants: [
+              { label: "Consulta", price: 0 }
+            ]
+          },
+          {
+            name: "Agua Mineral",
+            desc: "Agua mineral bien fría.",
+            variants: [
+              { label: "Chica", price: 3000 },
+              { label: "Grande", price: 4500 }
+            ]
+          },
+          {
+            name: "Agua Saborizada",
+            desc: "Botella de 1 litro 1/2.",
+            variants: [
+              { label: "1 Litro 1/2", price: 5000 }
+            ]
+          }
+        ]
       }
     ];
 
@@ -1752,11 +1800,12 @@
                   ${item.variants.map(v => {
                     const fullTitle = item.variants.length > 1 ? `${item.name} (${v.label})` : item.name;
                     const safeTitle = fullTitle.replace(/'/g, "\\'");
+                    const priceText = v.price > 0 ? formatMoney(v.price) : "A consultar";
                     return `
                       <div class="variant-row">
                         <span class="variant-label">${v.label}</span>
                         <div class="variant-action">
-                          <span class="variant-price">${formatMoney(v.price)}</span>
+                          <span class="variant-price">${priceText}</span>
                           <button class="add-btn" onclick="addToCart('${safeTitle}', ${v.price}, ${!!item.isPizza})">+ Pedir</button>
                         </div>
                       </div>
@@ -1841,6 +1890,7 @@
         itemsContainer.innerHTML = cart.map((item, idx) => {
           const unitPrice = getItemUnitPrice(item);
           const subtotal = unitPrice * item.qty;
+          const subtotalText = subtotal > 0 ? formatMoney(subtotal) : "A consultar";
 
           const extrasHtml = item.extras && item.extras.length > 0
             ? `<div class="cart-item-extras-applied">
@@ -1877,7 +1927,7 @@
               <div class="cart-item-top">
                 <div class="cart-item-info">
                   <h4>${item.name}</h4>
-                  <span>${formatMoney(subtotal)}</span>
+                  <span>${subtotalText}</span>
                 </div>
                 <div class="qty-controls">
                   <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
@@ -1930,7 +1980,9 @@
 
       cart.forEach(item => {
         const unitPrice = getItemUnitPrice(item);
-        message += `▪️ *${item.qty}x ${item.name}* — ${formatMoney(unitPrice * item.qty)}\n`;
+        const lineTotal = unitPrice * item.qty;
+        const linePriceText = lineTotal > 0 ? formatMoney(lineTotal) : "A consultar";
+        message += `▪️ *${item.qty}x ${item.name}* — ${linePriceText}\n`;
         if (item.extras && item.extras.length > 0) {
           item.extras.forEach(ex => {
             message += `    ➕ _${ex.label}_ (${formatMoney(ex.price)})\n`;
