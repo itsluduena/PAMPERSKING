@@ -11,14 +11,15 @@
   
   <style>
     :root {
-      --bg-paper: #fcf8f0;       /* Tono papel cálido de la carta original */
-      --bg-card: #ffffff;
-      --red-brand: #d62828;      /* Rojo vibrante de títulos */
-      --red-dark: #a61b1b;
-      --yellow-mark: #ffd60a;    /* Amarillo resaltador de la carta */
-      --yellow-soft: #fff3b0;
-      --ink-dark: #1f1a17;       /* Tinta oscura cálida */
-      --ink-muted: #5c534c;
+      --bg-paper: #f3f4f6;       /* Gris claro de fondo */
+      --bg-card: #ffffff;        /* Blanco puro para tarjetas */
+      --red-brand: #d62828;      /* Rojo vibrante de marca */
+      --red-dark: #a61b1b;       /* Rojo oscuro para hover/bordes */
+      --gray-mark: #e5e7eb;      /* Gris resaltador */
+      --gray-soft: #f1f5f9;      /* Gris suave para etiquetas/badges */
+      --gray-border: #d1d5db;    /* Gris para bordes suaves/divisores */
+      --ink-dark: #27272a;       /* Gris carbón oscuro para textos y bordes */
+      --ink-muted: #52525b;      /* Gris medio para descripciones */
       --green-wa: #25d366;
       --green-wa-dark: #1da851;
     }
@@ -36,7 +37,7 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-paper);
-      background-image: radial-gradient(#e6dec8 1px, transparent 1px);
+      background-image: radial-gradient(#d8dde3 1px, transparent 1px);
       background-size: 18px 18px;
       color: var(--ink-dark);
       line-height: 1.45;
@@ -50,7 +51,7 @@
     /* ================= ENCABEZADO PRINCIPAL (NO FIJO) ================= */
     header {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       padding: 14px 18px;
       display: flex;
       align-items: center;
@@ -68,7 +69,7 @@
       width: 60px;
       height: 60px;
       border-radius: 16px;
-      background-color: var(--yellow-mark);
+      background-color: #ffffff;
       border: 3px solid var(--ink-dark);
       overflow: hidden;
       flex-shrink: 0;
@@ -90,13 +91,14 @@
       letter-spacing: 0.5px;
       text-transform: uppercase;
       line-height: 1.1;
+      color: #ffffff;
       text-shadow: 2px 2px 0 var(--ink-dark);
     }
 
     .brand-title span {
       display: inline-block;
-      background-color: var(--yellow-mark);
-      color: var(--ink-dark);
+      background-color: #ffffff;
+      color: var(--red-brand);
       font-size: 0.75rem;
       font-weight: 800;
       padding: 2px 9px;
@@ -110,13 +112,13 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      background-color: var(--yellow-mark);
+      background-color: var(--gray-mark);
       border-bottom: 3px solid var(--ink-dark);
       padding: 10px 14px;
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
-      box-shadow: 0 4px 10px rgba(31, 26, 23, 0.14);
+      box-shadow: 0 4px 10px rgba(39, 39, 42, 0.14);
     }
 
     .nav-wrapper::-webkit-scrollbar {
@@ -132,7 +134,7 @@
 
     .nav-pill {
       text-decoration: none;
-      background-color: #fff;
+      background-color: #ffffff;
       color: var(--ink-dark);
       border: 2px solid var(--ink-dark);
       padding: 6px 14px;
@@ -146,7 +148,7 @@
     .nav-pill:hover,
     .nav-pill.active {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       transform: translateY(-1px);
     }
 
@@ -175,7 +177,7 @@
       color: var(--red-brand);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      background: linear-gradient(transparent 55%, var(--yellow-mark) 55%);
+      background: linear-gradient(transparent 55%, var(--gray-mark) 55%);
       padding: 0 6px;
       display: inline-block;
     }
@@ -203,7 +205,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.15s;
     }
 
     .dish-card:hover {
@@ -211,24 +213,14 @@
     }
 
     .dish-card.special-card {
-      background-color: #fffdf5;
+      background-color: #ffffff;
       border: 3px solid var(--red-brand);
       box-shadow: 5px 5px 0 var(--red-brand);
     }
 
-    .dish-card.card-added-flash {
-      animation: cardFlash 0.5s ease;
-    }
-
-    @keyframes cardFlash {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.018); border-color: var(--green-wa-dark); box-shadow: 5px 5px 0 var(--green-wa-dark); }
-      100% { transform: scale(1); }
-    }
-
     .dish-title-highlight {
       display: inline-block;
-      background-color: var(--yellow-mark);
+      background-color: var(--gray-mark);
       color: var(--ink-dark);
       font-weight: 800;
       font-size: 1.05rem;
@@ -241,7 +233,7 @@
 
     .dish-card.special-card .dish-title-highlight {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
     }
 
     .dish-desc {
@@ -265,7 +257,7 @@
       gap: 8px;
       margin-top: auto;
       padding-top: 10px;
-      border-top: 2px dashed #e2d9c8;
+      border-top: 2px dashed var(--gray-border);
     }
 
     .variant-row {
@@ -277,11 +269,6 @@
       border: 1.5px solid var(--ink-dark);
       border-radius: 10px;
       padding: 6px 10px;
-      transition: background-color 0.25s;
-    }
-
-    .variant-row.row-added {
-      background-color: #e6f9ed;
     }
 
     .variant-label {
@@ -305,7 +292,7 @@
     }
 
     .add-btn {
-      background-color: var(--yellow-mark);
+      background-color: #ffffff;
       color: var(--ink-dark);
       border: 2px solid var(--ink-dark);
       border-radius: 8px;
@@ -314,52 +301,17 @@
       font-size: 0.8rem;
       cursor: pointer;
       box-shadow: 2px 2px 0 var(--ink-dark);
-      transition: background-color 0.18s, color 0.18s, transform 0.15s;
-      min-width: 78px;
-      text-align: center;
+      transition: all 0.1s;
     }
 
     .add-btn:hover {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
     }
 
     .add-btn:active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 var(--ink-dark);
-    }
-
-    /* Estado animado de confirmación en el botón */
-    .add-btn.added-state {
-      background-color: var(--green-wa) !important;
-      color: #fff !important;
-      animation: btnPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes btnPop {
-      0% { transform: scale(0.9); }
-      50% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-
-    /* ================= PARTÍCULA VOLADORA AL CARRITO ================= */
-    .fly-badge {
-      position: fixed;
-      z-index: 3500;
-      pointer-events: none;
-      background-color: var(--red-brand);
-      color: #fff;
-      border: 2.5px solid var(--ink-dark);
-      border-radius: 99px;
-      padding: 3px 9px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      box-shadow: 2px 2px 0 var(--ink-dark);
-      transform: translate(-50%, -50%) scale(1);
-      transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-                  top 0.62s cubic-bezier(0.55, 0.05, 0.67, 0.19),
-                  transform 0.62s ease-in,
-                  opacity 0.62s ease-in;
     }
 
     /* ================= BOTÓN FLOTANTE WHATSAPP ================= */
@@ -369,7 +321,7 @@
       left: 20px;
       z-index: 950;
       background-color: var(--green-wa);
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
       border: 3px solid var(--ink-dark);
       border-radius: 99px;
@@ -404,54 +356,26 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background-color: var(--yellow-mark);
-      color: var(--ink-dark);
+      background-color: #ffffff;
+      color: var(--red-brand);
       border: 3px solid var(--ink-dark);
       box-shadow: 4px 4px 0 var(--ink-dark);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s, background-color 0.15s;
+      transition: transform 0.15s, background-color 0.15s, color 0.15s;
     }
 
     .cart-circle-btn:hover {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       transform: scale(1.05);
     }
 
     .cart-circle-btn:active {
       transform: translate(2px, 2px);
       box-shadow: 2px 2px 0 var(--ink-dark);
-    }
-
-    /* Animación de rebote + onda al recibir producto */
-    .cart-circle-btn.cart-bounce {
-      animation: cartBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .cart-circle-btn.cart-bounce::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 3px solid var(--green-wa);
-      animation: cartRipple 0.6s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes cartBounce {
-      0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.24) rotate(-10deg); background-color: var(--green-wa); color: #fff; }
-      55% { transform: scale(0.94) rotate(7deg); }
-      80% { transform: scale(1.08) rotate(-3deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    @keyframes cartRipple {
-      0% { transform: scale(1); opacity: 0.95; }
-      100% { transform: scale(1.65); opacity: 0; }
     }
 
     .cart-circle-btn svg {
@@ -473,7 +397,7 @@
       padding: 0 6px;
       border-radius: 99px;
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       border: 2px solid var(--ink-dark);
       font-size: 0.78rem;
       font-weight: 800;
@@ -482,26 +406,16 @@
       justify-content: center;
     }
 
-    .circle-badge.badge-pop {
-      animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes badgePop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.45); background-color: var(--green-wa); }
-      100% { transform: scale(1); }
-    }
-
     .cart-circle-btn:hover .circle-badge {
       background-color: var(--ink-dark);
-      color: var(--yellow-mark);
+      color: #ffffff;
     }
 
     /* ================= PANEL LATERAL DEL CARRITO ================= */
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(31, 26, 23, 0.65);
+      background: rgba(39, 39, 42, 0.65);
       z-index: 1000;
       display: none;
       justify-content: flex-end;
@@ -528,7 +442,7 @@
     }
 
     .cart-header {
-      background-color: var(--yellow-mark);
+      background-color: var(--gray-mark);
       padding: 16px;
       border-bottom: 3px solid var(--ink-dark);
       display: flex;
@@ -538,12 +452,12 @@
 
     .cart-header h2 {
       font-size: 1.4rem;
-      color: var(--ink-dark);
+      color: var(--red-brand);
     }
 
     .close-cart {
       background: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       border: 2px solid var(--ink-dark);
       border-radius: 8px;
       width: 34px;
@@ -567,7 +481,7 @@
     }
 
     .cart-item {
-      background: #fff;
+      background: #ffffff;
       border: 2px solid var(--ink-dark);
       border-radius: 12px;
       padding: 12px;
@@ -601,7 +515,7 @@
     }
 
     .extra-tag {
-      background-color: var(--yellow-soft);
+      background-color: var(--gray-soft);
       border: 1px solid var(--ink-dark);
       border-radius: 6px;
       padding: 2px 7px;
@@ -631,7 +545,7 @@
     }
 
     .btn-extras-toggle {
-      background-color: var(--yellow-mark);
+      background-color: var(--gray-mark);
       color: var(--ink-dark);
       border: 1.5px solid var(--ink-dark);
       border-radius: 7px;
@@ -643,7 +557,7 @@
 
     .btn-extras-toggle:hover {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
     }
 
     .pizza-extras-panel {
@@ -667,15 +581,15 @@
       align-items: center;
       font-size: 0.78rem;
       font-weight: 700;
-      background: #fff;
+      background: #ffffff;
       padding: 5px 8px;
       border-radius: 6px;
-      border: 1px solid #d6ccb8;
+      border: 1px solid var(--gray-border);
     }
 
     .pizza-extra-add {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       border: 1.5px solid var(--ink-dark);
       border-radius: 6px;
       padding: 2px 8px;
@@ -691,19 +605,19 @@
     .pref-input {
       width: 100%;
       padding: 6px 9px;
-      border: 1.5px solid #b8aea0;
+      border: 1.5px solid #9ca3af;
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
-      background-color: #faf7f0;
+      background-color: var(--gray-soft);
       color: var(--ink-dark);
     }
 
     .pref-input:focus {
       outline: none;
       border-color: var(--ink-dark);
-      background-color: #fff;
+      background-color: #ffffff;
     }
 
     .qty-controls {
@@ -717,9 +631,15 @@
       height: 28px;
       border-radius: 6px;
       border: 2px solid var(--ink-dark);
-      background: var(--yellow-mark);
+      background: var(--gray-mark);
+      color: var(--ink-dark);
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: var(--red-brand);
+      color: #ffffff;
     }
 
     .qty-val {
@@ -729,7 +649,7 @@
     }
 
     .cart-footer {
-      background: #fff;
+      background: #ffffff;
       border-top: 3px solid var(--ink-dark);
       padding: 14px 16px;
       max-height: 62vh;
@@ -778,10 +698,10 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      background-color: #fff;
+      background-color: #ffffff;
       border: 2.5px solid var(--ink-dark);
       border-radius: 12px;
-      box-shadow: 0 10px 28px rgba(31, 26, 23, 0.38);
+      box-shadow: 0 10px 28px rgba(39, 39, 42, 0.35);
       z-index: 2500;
       display: none;
     }
@@ -798,7 +718,7 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      border-bottom: 1px solid #ede5d5;
+      border-bottom: 1px solid var(--gray-mark);
       transition: background-color 0.1s;
     }
 
@@ -808,12 +728,12 @@
 
     .barrio-option:hover,
     .barrio-option:active {
-      background-color: var(--yellow-soft);
+      background-color: var(--gray-soft);
     }
 
     .barrio-option-price {
-      background-color: var(--yellow-mark);
-      color: var(--ink-dark);
+      background-color: var(--red-brand);
+      color: #ffffff;
       border: 1.5px solid var(--ink-dark);
       border-radius: 6px;
       padding: 2px 8px;
@@ -835,7 +755,7 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      background-color: var(--yellow-soft);
+      background-color: var(--gray-soft);
       border: 2px solid var(--ink-dark);
       border-radius: 8px;
       padding: 7px 10px;
@@ -850,7 +770,7 @@
 
     .change-barrio-btn {
       background-color: var(--red-brand);
-      color: #fff;
+      color: #ffffff;
       border: 1.5px solid var(--ink-dark);
       border-radius: 6px;
       padding: 2px 8px;
@@ -886,13 +806,13 @@
       font-weight: 800;
       margin-bottom: 12px;
       padding-top: 6px;
-      border-top: 2px dashed #e2d9c8;
+      border-top: 2px dashed var(--gray-border);
     }
 
     .checkout-wa-btn {
       width: 100%;
       background-color: var(--green-wa);
-      color: #fff;
+      color: #ffffff;
       border: 3px solid var(--ink-dark);
       border-radius: 12px;
       padding: 12px;
@@ -910,51 +830,26 @@
       background-color: var(--green-wa-dark);
     }
 
-    /* ================= TOAST ANIMADO AL AGREGAR ================= */
+    /* Notificación rápida al agregar */
     .toast {
       position: fixed;
-      top: 68px;
-      right: 16px;
-      max-width: calc(100vw - 32px);
+      top: 72px;
+      right: 20px;
       background-color: var(--ink-dark);
-      color: #fff;
-      border: 2.5px solid var(--yellow-mark);
-      padding: 10px 14px;
-      border-radius: 12px;
+      color: #ffffff;
+      border: 2px solid var(--red-brand);
+      padding: 10px 16px;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 0.85rem;
       z-index: 3000;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 4px 4px 0 rgba(31, 26, 23, 0.35);
       opacity: 0;
-      transform: translateY(-18px) scale(0.94);
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: opacity 0.2s;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .toast-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background-color: var(--green-wa);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-
-    .toast-text {
-      color: var(--yellow-mark);
-      line-height: 1.25;
     }
 
     @media (max-width: 600px) {
@@ -975,7 +870,7 @@
         <img 
           src="http://imgfz.com/i/QdMJ5na.png" 
           alt="Logo Pamper's King"
-          onerror="this.src='https://via.placeholder.com/150/ffd60a/1f1a17?text=PK'">
+          onerror="this.src='https://via.placeholder.com/150/e5e7eb/27272a?text=PK'">
       </div>
       <div class="brand-title">
         <h1>Pamper's King</h1>
@@ -995,11 +890,8 @@
     </nav>
   </div>
 
-  <!-- TOAST DE CONFIRMACIÓN ANIMADO -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-check" id="toast-icon">✓</span>
-    <span class="toast-text" id="toast-text">¡Agregado a tu pedido!</span>
-  </div>
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div class="toast" id="toast">¡Agregado a tu pedido!</div>
 
   <!-- CONTENIDO DE LA CARTA -->
   <main id="menu-container"></main>
@@ -1016,7 +908,7 @@
   </a>
 
   <!-- BOTÓN CIRCULAR DEL CARRITO EN LA ESQUINA INFERIOR DERECHA -->
-  <button class="cart-circle-btn" id="cart-circle-btn" onclick="toggleCart()" aria-label="Abrir mi pedido" title="Ver mi pedido">
+  <button class="cart-circle-btn" onclick="toggleCart()" aria-label="Abrir mi pedido" title="Ver mi pedido">
     <svg viewBox="0 0 24 24">
       <circle cx="9" cy="21" r="1.5"></circle>
       <circle cx="20" cy="21" r="1.5"></circle>
@@ -1719,7 +1611,7 @@
                         <span class="variant-label">${v.label}</span>
                         <div class="variant-action">
                           <span class="variant-price">${formatMoney(v.price)}</span>
-                          <button class="add-btn" onclick="addToCart('${safeTitle}', ${v.price}, ${!!item.isPizza}, this)">+ Pedir</button>
+                          <button class="add-btn" onclick="addToCart('${safeTitle}', ${v.price}, ${!!item.isPizza})">+ Pedir</button>
                         </div>
                       </div>
                     `;
@@ -1732,83 +1624,7 @@
       `).join('');
     }
 
-    /* ================= ANIMACIÓN AL AGREGAR AL CARRITO ================= */
-    function triggerAddToCartFeedback(btnEl) {
-      const cartBtn = document.getElementById("cart-circle-btn");
-      const badgeEl = document.getElementById("circle-cart-count");
-
-      // 1. Feedback inmediato en el botón presionado y en su tarjeta
-      if (btnEl) {
-        if (btnEl._resetTimer) clearTimeout(btnEl._resetTimer);
-        btnEl.classList.remove("added-state");
-        void btnEl.offsetWidth; // Reiniciar animación si se presiona rápido
-        btnEl.classList.add("added-state");
-        btnEl.textContent = "✓ ¡Agregado!";
-
-        const row = btnEl.closest(".variant-row");
-        if (row) {
-          row.classList.add("row-added");
-          setTimeout(() => row.classList.remove("row-added"), 650);
-        }
-
-        const card = btnEl.closest(".dish-card");
-        if (card) {
-          card.classList.remove("card-added-flash");
-          void card.offsetWidth;
-          card.classList.add("card-added-flash");
-        }
-
-        btnEl._resetTimer = setTimeout(() => {
-          btnEl.classList.remove("added-state");
-          btnEl.textContent = "+ Pedir";
-        }, 950);
-
-        // 2. Partícula "+1" volando desde el botón hacia el carrito
-        if (cartBtn) {
-          const startRect = btnEl.getBoundingClientRect();
-          const endRect = cartBtn.getBoundingClientRect();
-
-          const flyer = document.createElement("div");
-          flyer.className = "fly-badge";
-          flyer.textContent = "+1";
-          flyer.style.left = (startRect.left + startRect.width / 2) + "px";
-          flyer.style.top = (startRect.top + startRect.height / 2) + "px";
-          document.body.appendChild(flyer);
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              flyer.style.left = (endRect.left + endRect.width / 2) + "px";
-              flyer.style.top = (endRect.top + endRect.height / 2) + "px";
-              flyer.style.transform = "translate(-50%, -50%) scale(0.45)";
-              flyer.style.opacity = "0.25";
-            });
-          });
-
-          setTimeout(() => {
-            flyer.remove();
-            animateCartIcon(cartBtn, badgeEl);
-          }, 560);
-          return;
-        }
-      }
-
-      animateCartIcon(cartBtn, badgeEl);
-    }
-
-    function animateCartIcon(cartBtn, badgeEl) {
-      if (cartBtn) {
-        cartBtn.classList.remove("cart-bounce");
-        void cartBtn.offsetWidth;
-        cartBtn.classList.add("cart-bounce");
-      }
-      if (badgeEl) {
-        badgeEl.classList.remove("badge-pop");
-        void badgeEl.offsetWidth;
-        badgeEl.classList.add("badge-pop");
-      }
-    }
-
-    function addToCart(name, basePrice, isPizza, btnEl) {
+    function addToCart(name, basePrice, isPizza) {
       const existing = cart.find(i => i.name === name && (!i.extras || i.extras.length === 0));
       if (existing) {
         existing.qty += 1;
@@ -1824,8 +1640,7 @@
         });
       }
       updateCartUI();
-      triggerAddToCartFeedback(btnEl);
-      showToast(`Agregado: ${name}`, "✓");
+      showToast(`+1 ${name}`);
     }
 
     function changeQty(index, delta) {
@@ -1849,8 +1664,7 @@
       const extra = PIZZA_EXTRAS[extraIdx];
       cart[itemIndex].extras.push({ label: extra.label, price: extra.price });
       updateCartUI();
-      animateCartIcon(document.getElementById("cart-circle-btn"), document.getElementById("circle-cart-count"));
-      showToast(`Extra agregado a ${cart[itemIndex].name}`, "✓");
+      showToast(`Extra agregado a ${cart[itemIndex].name}`);
     }
 
     function removeExtraFromPizza(itemIndex, extraPos) {
@@ -1951,14 +1765,14 @@
       const address = document.getElementById("cust-address").value.trim();
 
       if (isDelivery && !selectedBarrio) {
-        showToast("Por favor seleccioná tu barrio", "!");
+        showToast("⚠️ Por favor seleccioná tu barrio");
         document.getElementById("barrio-search-input").focus();
         openBarrioDropdown();
         return;
       }
 
       if (isDelivery && !address) {
-        showToast("Por favor escribí tu dirección", "!");
+        showToast("⚠️ Por favor escribí tu dirección");
         document.getElementById("cust-address").focus();
         return;
       }
@@ -2012,21 +1826,12 @@
     }
 
     let toastTimeout;
-    function showToast(text, icon = "✓") {
+    function showToast(text) {
       const toast = document.getElementById("toast");
-      const toastText = document.getElementById("toast-text");
-      const toastIcon = document.getElementById("toast-icon");
-
-      toastText.textContent = text;
-      toastIcon.textContent = icon;
-      toastIcon.style.backgroundColor = icon === "!" ? "var(--red-brand)" : "var(--green-wa)";
-
-      toast.classList.remove("show");
-      void toast.offsetWidth;
+      toast.textContent = text;
       toast.classList.add("show");
-
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2000);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 1800);
     }
 
     function initScrollSpy() {
