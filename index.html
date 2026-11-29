@@ -186,7 +186,7 @@
       color: var(--ink-muted);
     }
 
-    /* Grilla responsiva: 1 col en teléfono, 2 o 3 en computadora */
+    /* Grilla responsiva */
     .items-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -249,7 +249,6 @@
       font-style: italic;
     }
 
-    /* Opciones y botones de agregar */
     .variants-list {
       display: flex;
       flex-direction: column;
@@ -310,7 +309,7 @@
       box-shadow: 1px 1px 0 var(--ink-dark);
     }
 
-    /* ================= BOTÓN FLOTANTE WHATSAPP (ESQUINA INFERIOR IZQUIERDA) ================= */
+    /* ================= BOTÓN FLOTANTE WHATSAPP ================= */
     .wa-float-left {
       position: fixed;
       bottom: 20px;
@@ -343,7 +342,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= CARRITO CIRCULAR EN LA ESQUINA INFERIOR DERECHA ================= */
+    /* ================= CARRITO CIRCULAR ================= */
     .cart-circle-btn {
       position: fixed;
       bottom: 20px;
@@ -641,7 +640,9 @@
     .cart-footer {
       background: #fff;
       border-top: 3px solid var(--ink-dark);
-      padding: 16px;
+      padding: 14px 16px;
+      max-height: 62vh;
+      overflow-y: auto;
     }
 
     .customer-fields {
@@ -660,26 +661,120 @@
       font-size: 0.88rem;
       font-weight: 600;
       background-color: var(--bg-paper);
+      color: var(--ink-dark);
     }
 
+    /* ================= BUSCADOR DE BARRIOS ================= */
     .address-box {
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
 
     .address-box.visible {
       display: flex;
     }
 
-    .delivery-note {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--red-brand);
+    .barrio-search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .barrio-dropdown {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 190px;
+      overflow-y: auto;
+      background-color: #fff;
+      border: 2px solid var(--ink-dark);
+      border-radius: 10px;
+      box-shadow: 0 -4px 12px rgba(31, 26, 23, 0.22);
+      z-index: 1200;
+      display: none;
+    }
+
+    .barrio-dropdown.open {
+      display: block;
+    }
+
+    .barrio-option {
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 1px solid #ede5d5;
+      transition: background-color 0.1s;
+    }
+
+    .barrio-option:last-child {
+      border-bottom: none;
+    }
+
+    .barrio-option:hover {
       background-color: var(--yellow-soft);
+    }
+
+    .barrio-option-price {
+      background-color: var(--yellow-mark);
+      color: var(--ink-dark);
       border: 1.5px solid var(--ink-dark);
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .barrio-no-results {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .selected-barrio-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--yellow-soft);
+      border: 2px solid var(--ink-dark);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .selected-barrio-badge.visible {
+      display: flex;
+    }
+
+    .change-barrio-btn {
+      background-color: var(--red-brand);
+      color: #fff;
+      border: 1.5px solid var(--ink-dark);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .street-input-group {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .street-input-group.visible {
+      display: flex;
     }
 
     .subtotal-line {
@@ -826,12 +921,32 @@
           <input type="text" id="cust-name" placeholder="Tu nombre (Ej: Juan)">
           <select id="cust-delivery" onchange="handleDeliveryChange()">
             <option value="Retiro en el local">Retiro en el local (Sin cargo)</option>
-            <option value="Envío a domicilio">Envío a domicilio (+ $4.000 de delivery)</option>
+            <option value="Envío a domicilio">Envío a domicilio (Elegir barrio)</option>
           </select>
 
           <div class="address-box" id="address-box">
-            <span class="delivery-note">🛵 Aclaración: el costo del delivery es de $4.000.</span>
-            <input type="text" id="cust-address" placeholder="Ingresá tu dirección (calle, altura, piso/depto)...">
+            <!-- Paso 1: Buscador de barrio -->
+            <div class="barrio-search-wrapper" id="barrio-search-wrapper">
+              <input 
+                type="text" 
+                id="barrio-search-input" 
+                placeholder="🔍 Escribí tu barrio para buscarlo..." 
+                autocomplete="off"
+                oninput="filterBarrios(this.value)"
+                onfocus="openBarrioDropdown()">
+              <div class="barrio-dropdown" id="barrio-dropdown"></div>
+            </div>
+
+            <!-- Barrio seleccionado -->
+            <div class="selected-barrio-badge" id="selected-barrio-badge">
+              <span id="selected-barrio-text"></span>
+              <button type="button" class="change-barrio-btn" onclick="resetBarrioSelection()">Cambiar</button>
+            </div>
+
+            <!-- Paso 2: Dirección (se muestra al seleccionar un barrio) -->
+            <div class="street-input-group" id="street-input-group">
+              <input type="text" id="cust-address" placeholder="📍 Ahora escribí tu dirección (calle, altura, piso/depto)...">
+            </div>
           </div>
         </div>
 
@@ -840,8 +955,8 @@
           <span id="cart-subtotal-price">$0</span>
         </div>
         <div class="subtotal-line" id="delivery-line" style="display: none;">
-          <span>Delivery:</span>
-          <span>$4.000</span>
+          <span id="delivery-label">Delivery:</span>
+          <span id="delivery-fee-price">Seleccioná barrio</span>
         </div>
 
         <div class="cart-total-row">
@@ -858,7 +973,62 @@
 
   <script>
     const WHATSAPP_PHONE = "5493644135401";
-    const DELIVERY_FEE = 4000;
+    const TRANSFER_ALIAS = "PAMPERSKING";
+
+    const BARRIOS_DATA = [
+      // $3000
+      { name: "Zona Centro", price: 3000 },
+      // $4000
+      { name: "Reserva Este", price: 4000 },
+      { name: "Santa Teresita", price: 4000 },
+      { name: "General Belgrano", price: 4000 },
+      { name: "Don Orione (Ensanche Sur)", price: 4000 },
+      { name: "Primero de Mayo (Ensanche Sur)", price: 4000 },
+      { name: "Oro Blanco (Ensanche Sur)", price: 4000 },
+      { name: "Sarmiento", price: 4000 },
+      { name: "Yapeyu", price: 4000 },
+      { name: "Santa Helena", price: 4000 },
+      { name: "Jose Codesal Piñeiro", price: 4000 },
+      { name: "Puigbó", price: 4000 },
+      { name: "San Martin Oeste", price: 4000 },
+      { name: "San Martin Este", price: 4000 },
+      // $5000
+      { name: "Tiro Federal", price: 5000 },
+      { name: "Ginés Benitez", price: 5000 },
+      { name: "Adolfo Arce", price: 5000 },
+      { name: "Evita", price: 5000 },
+      { name: "Barrio Nuevo", price: 5000 },
+      { name: "Matadero", price: 5000 },
+      { name: "Mitre", price: 5000 },
+      { name: "Aero Club", price: 5000 },
+      { name: "Santa Rita", price: 5000 },
+      { name: "La Esperanza", price: 5000 },
+      { name: "San Cayetano", price: 5000 },
+      { name: "Antonio Zafra", price: 5000 },
+      { name: "Lamadrid", price: 5000 },
+      { name: "Loma Linda", price: 5000 },
+      { name: "San José", price: 5000 },
+      { name: "Monseñor de Carlo", price: 5000 },
+      { name: "Obrero", price: 5000 },
+      { name: "J.D. Perón (713)", price: 5000 },
+      { name: "17 de Octubre (134)", price: 5000 },
+      { name: "Toba o Na Lá", price: 5000 },
+      { name: "Santa Mónica", price: 5000 },
+      { name: "Hipolito Yrigoyen", price: 5000 },
+      { name: "Sáenz Peña", price: 5000 },
+      { name: "Pedro Luis Raota", price: 5000 },
+      { name: "Eulogio Cáceres", price: 5000 },
+      { name: "Mariano Moreno", price: 5000 },
+      { name: "Manuel Guerrero", price: 5000 },
+      { name: "Puerta del Sol", price: 5000 },
+      { name: "Jose Ignacio Rucci", price: 5000 },
+      { name: "Monte de Sinaí", price: 5000 },
+      { name: "Oscar Aleman", price: 5000 },
+      { name: "Parque Norte", price: 5000 },
+      { name: "Juan Carlos Guchea", price: 5000 }
+    ];
+
+    let selectedBarrio = null;
 
     const PIZZA_EXTRAS = [
       { label: "Agregado de Anchoas (Media pizza)", price: 6000 },
@@ -1227,6 +1397,13 @@
       return "$" + num.toLocaleString("es-AR");
     }
 
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function getItemUnitPrice(item) {
       const extrasSum = (item.extras || []).reduce((s, ex) => s + ex.price, 0);
       return item.basePrice + extrasSum;
@@ -1236,6 +1413,85 @@
       const selectEl = document.getElementById("cust-delivery");
       return selectEl && selectEl.value === "Envío a domicilio";
     }
+
+    /* ================= LÓGICA DE BUSCADOR DE BARRIOS ================= */
+    function renderBarrioDropdown(query = "") {
+      const dropdown = document.getElementById("barrio-dropdown");
+      const normQuery = normalizeText(query.trim());
+
+      const filtered = BARRIOS_DATA.filter(b =>
+        normalizeText(b.name).includes(normQuery)
+      );
+
+      if (filtered.length === 0) {
+        dropdown.innerHTML = `<div class="barrio-no-results">No encontramos ese barrio. Probá con otro nombre.</div>`;
+        return;
+      }
+
+      dropdown.innerHTML = filtered.map(b => {
+        const realIndex = BARRIOS_DATA.indexOf(b);
+        return `
+          <div class="barrio-option" onclick="selectBarrio(${realIndex})">
+            <span>${b.name}</span>
+            <span class="barrio-option-price">${formatMoney(b.price)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBarrioDropdown() {
+      const input = document.getElementById("barrio-search-input");
+      renderBarrioDropdown(input.value);
+      document.getElementById("barrio-dropdown").classList.add("open");
+    }
+
+    function filterBarrios(val) {
+      renderBarrioDropdown(val);
+      document.getElementById("barrio-dropdown").classList.add("open");
+    }
+
+    function selectBarrio(index) {
+      selectedBarrio = BARRIOS_DATA[index];
+
+      document.getElementById("barrio-dropdown").classList.remove("open");
+      document.getElementById("barrio-search-wrapper").style.display = "none";
+
+      const badge = document.getElementById("selected-barrio-badge");
+      document.getElementById("selected-barrio-text").textContent =
+        `🏘️ ${selectedBarrio.name} (${formatMoney(selectedBarrio.price)})`;
+      badge.classList.add("visible");
+
+      const streetGroup = document.getElementById("street-input-group");
+      streetGroup.classList.add("visible");
+      document.getElementById("cust-address").focus();
+
+      updateTotalsOnly();
+    }
+
+    function resetBarrioSelection() {
+      selectedBarrio = null;
+
+      document.getElementById("selected-barrio-badge").classList.remove("visible");
+      document.getElementById("street-input-group").classList.remove("visible");
+
+      const searchWrapper = document.getElementById("barrio-search-wrapper");
+      const searchInput = document.getElementById("barrio-search-input");
+      searchWrapper.style.display = "block";
+      searchInput.value = "";
+      searchInput.focus();
+      openBarrioDropdown();
+
+      updateTotalsOnly();
+    }
+
+    // Cerrar desplegable de barrios si se hace clic fuera del buscador
+    document.addEventListener("click", function(e) {
+      const wrapper = document.getElementById("barrio-search-wrapper");
+      const dropdown = document.getElementById("barrio-dropdown");
+      if (wrapper && dropdown && !wrapper.contains(e.target)) {
+        dropdown.classList.remove("open");
+      }
+    });
 
     function handleDeliveryChange() {
       const isDelivery = isDeliverySelected();
@@ -1255,8 +1511,22 @@
 
     function updateTotalsOnly() {
       const subtotal = cart.reduce((acc, item) => acc + (getItemUnitPrice(item) * item.qty), 0);
-      const deliveryCost = (cart.length > 0 && isDeliverySelected()) ? DELIVERY_FEE : 0;
+      const isDelivery = isDeliverySelected();
+      const deliveryCost = (cart.length > 0 && isDelivery && selectedBarrio) ? selectedBarrio.price : 0;
       const total = subtotal + deliveryCost;
+
+      const deliveryLabel = document.getElementById("delivery-label");
+      const deliveryFeePrice = document.getElementById("delivery-fee-price");
+
+      if (isDelivery) {
+        if (selectedBarrio) {
+          deliveryLabel.textContent = `Delivery (${selectedBarrio.name}):`;
+          deliveryFeePrice.textContent = formatMoney(selectedBarrio.price);
+        } else {
+          deliveryLabel.textContent = "Delivery:";
+          deliveryFeePrice.textContent = "Seleccioná barrio";
+        }
+      }
 
       document.getElementById("cart-subtotal-price").textContent = formatMoney(subtotal);
       document.getElementById("cart-total-price").textContent = formatMoney(total);
@@ -1441,6 +1711,19 @@
       const deliveryType = isDelivery ? "Envío a domicilio" : "Retiro en el local";
       const address = document.getElementById("cust-address").value.trim();
 
+      if (isDelivery && !selectedBarrio) {
+        showToast("⚠️ Por favor seleccioná tu barrio");
+        document.getElementById("barrio-search-input").focus();
+        openBarrioDropdown();
+        return;
+      }
+
+      if (isDelivery && !address) {
+        showToast("⚠️ Por favor escribí tu dirección");
+        document.getElementById("cust-address").focus();
+        return;
+      }
+
       let message = `¡Hola *Pamper's King*! Quiero hacer el siguiente pedido:\n\n`;
 
       cart.forEach(item => {
@@ -1457,19 +1740,18 @@
       });
 
       const subtotal = cart.reduce((acc, item) => acc + (getItemUnitPrice(item) * item.qty), 0);
-      const deliveryCost = isDelivery ? DELIVERY_FEE : 0;
+      const deliveryCost = (isDelivery && selectedBarrio) ? selectedBarrio.price : 0;
       const totalPrice = subtotal + deliveryCost;
 
       message += `\n*Subtotal productos:* ${formatMoney(subtotal)}\n`;
-      message += `🛵 *Modalidad:* ${deliveryType}`;
-      if (isDelivery) {
-        message += ` (Delivery: ${formatMoney(DELIVERY_FEE)})\n`;
-        if (address) message += `📍 *Dirección:* ${address}\n`;
-      } else {
-        message += `\n`;
+      message += `🛵 *Modalidad:* ${deliveryType}\n`;
+      if (isDelivery && selectedBarrio) {
+        message += `🏘️ *Barrio:* ${selectedBarrio.name} (Envío: ${formatMoney(selectedBarrio.price)})\n`;
+        message += `📍 *Dirección:* ${address}\n`;
       }
       message += `*TOTAL ESTIMADO: ${formatMoney(totalPrice)}*\n`;
       if (custName) message += `👤 *Nombre:* ${custName}\n`;
+      message += `\n💳 *Alias para transferir:* ${TRANSFER_ALIAS}`;
 
       const encodedMsg = encodeURIComponent(message);
       const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMsg}`;
@@ -1492,7 +1774,7 @@
       toast.textContent = text;
       toast.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 1600);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 1800);
     }
 
     function initScrollSpy() {
