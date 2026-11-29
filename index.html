@@ -44,10 +44,46 @@
       color: #ffffff;
       line-height: 1.45;
       padding-bottom: 100px;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* ================= ANIMACIONES GLOBALES ================= */
+    @keyframes headerSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.22) rotate(-6deg); }
+      70% { transform: scale(0.92) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.5); }
+      60% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulseWa {
+      0% { box-shadow: 4px 4px 0 var(--ink-dark), 0 0 0 0 rgba(37, 211, 102, 0.65); }
+      70% { box-shadow: 4px 4px 0 var(--ink-dark), 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 4px 4px 0 var(--ink-dark), 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* ================= ENCABEZADO PRINCIPAL (NO FIJO) ================= */
@@ -59,6 +95,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 4px solid var(--ink-dark);
+      animation: headerSlideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .header-left {
@@ -79,6 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: logoFloat 3.6s ease-in-out infinite;
     }
 
     .logo-box img {
@@ -144,14 +182,18 @@
       font-weight: 800;
       font-size: 0.85rem;
       box-shadow: 2px 2px 0 var(--ink-dark);
-      transition: all 0.15s;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, color 0.2s;
     }
 
     .nav-pill:hover,
     .nav-pill.active {
       background-color: var(--red-brand);
       color: #ffffff;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+    }
+
+    .nav-pill:active {
+      transform: translateY(1px);
     }
 
     /* ================= CONTENEDOR PRINCIPAL ================= */
@@ -208,17 +250,29 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.45s ease;
     }
 
-    .dish-card:hover {
-      transform: translateY(-2px);
+    .dish-card.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dish-card.reveal:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0 var(--red-brand);
     }
 
     .dish-card.special-card {
       background-color: #ffffff;
       border: 3px solid var(--red-brand);
       box-shadow: 5px 5px 0 var(--red-brand);
+    }
+
+    .dish-card.special-card.reveal:hover {
+      box-shadow: 7px 7px 0 #ffffff;
     }
 
     .dish-title-highlight {
@@ -272,6 +326,11 @@
       border: 1.5px solid var(--ink-dark);
       border-radius: 10px;
       padding: 6px 10px;
+      transition: background-color 0.15s;
+    }
+
+    .variant-row:hover {
+      background-color: #ebebef;
     }
 
     .variant-label {
@@ -304,16 +363,17 @@
       font-size: 0.8rem;
       cursor: pointer;
       box-shadow: 2px 2px 0 var(--ink-dark);
-      transition: all 0.1s;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s, box-shadow 0.15s;
     }
 
     .add-btn:hover {
       background-color: var(--ink-dark);
       color: #ffffff;
+      transform: translateY(-1px);
     }
 
     .add-btn:active {
-      transform: translate(1px, 1px);
+      transform: translate(1px, 1px) scale(0.95);
       box-shadow: 1px 1px 0 var(--ink-dark);
     }
 
@@ -335,12 +395,14 @@
       font-weight: 800;
       font-size: 0.9rem;
       box-shadow: 4px 4px 0 var(--ink-dark);
-      transition: transform 0.15s, background-color 0.15s;
+      animation: pulseWa 2.5s infinite;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
     }
 
     .wa-float-left:hover {
       background-color: var(--green-wa-dark);
-      transform: scale(1.03);
+      transform: scale(1.05);
+      animation: none;
     }
 
     .wa-float-left svg {
@@ -367,17 +429,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s, background-color 0.15s;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, color 0.2s;
+    }
+
+    .cart-circle-btn.pop {
+      animation: cartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .cart-circle-btn:hover {
       background-color: #ffffff;
       color: var(--ink-dark);
-      transform: scale(1.05);
+      transform: scale(1.07);
     }
 
     .cart-circle-btn:active {
-      transform: translate(2px, 2px);
+      transform: translate(2px, 2px) scale(0.95);
       box-shadow: 2px 2px 0 var(--ink-dark);
     }
 
@@ -407,6 +473,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .circle-badge.bump {
+      animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .cart-circle-btn:hover .circle-badge {
@@ -418,14 +489,21 @@
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
       z-index: 1000;
-      display: none;
+      visibility: hidden;
+      pointer-events: none;
+      display: flex;
       justify-content: flex-end;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0.3s ease;
     }
 
     .cart-overlay.open {
-      display: flex;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(3px);
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .cart-drawer {
@@ -437,12 +515,12 @@
       border-left: 4px solid var(--ink-dark);
       display: flex;
       flex-direction: column;
-      animation: slideIn 0.22s ease-out;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes slideIn {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
+    .cart-overlay.open .cart-drawer {
+      transform: translateX(0);
     }
 
     .cart-header {
@@ -470,11 +548,13 @@
       font-weight: 800;
       font-size: 1.1rem;
       cursor: pointer;
+      transition: transform 0.15s, background-color 0.15s, color 0.15s;
     }
 
     .close-cart:hover {
       background: var(--ink-dark);
       color: #ffffff;
+      transform: rotate(90deg);
     }
 
     .cart-body {
@@ -498,6 +578,7 @@
       padding: 12px;
       margin-bottom: 12px;
       box-shadow: 2px 2px 0 var(--ink-dark);
+      animation: fadeSlideUp 0.25s ease-out both;
     }
 
     .cart-item-top {
@@ -565,6 +646,7 @@
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
+      transition: background-color 0.15s;
     }
 
     .btn-extras-toggle:hover {
@@ -581,6 +663,7 @@
       display: none;
       flex-direction: column;
       gap: 5px;
+      animation: fadeSlideUp 0.2s ease-out;
     }
 
     .pizza-extras-panel.open {
@@ -625,6 +708,7 @@
       font-weight: 600;
       background-color: var(--bg-soft);
       color: var(--ink-dark);
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
     .pref-input:focus {
@@ -648,11 +732,16 @@
       color: var(--ink-dark);
       font-weight: 800;
       cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, transform 0.1s;
     }
 
     .qty-btn:hover {
       background: var(--red-brand);
       color: #ffffff;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.9);
     }
 
     .qty-val {
@@ -695,6 +784,7 @@
       display: none;
       flex-direction: column;
       gap: 8px;
+      animation: fadeSlideUp 0.22s ease-out;
     }
 
     .address-box.visible {
@@ -706,7 +796,6 @@
       width: 100%;
     }
 
-    /* Lista superpuesta en toda la pantalla para que nunca se corte */
     .barrio-dropdown {
       position: fixed;
       max-height: 55vh;
@@ -720,6 +809,7 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       z-index: 2500;
       display: none;
+      animation: fadeSlideUp 0.18s ease-out;
     }
 
     .barrio-dropdown.open {
@@ -778,6 +868,7 @@
       font-size: 0.82rem;
       font-weight: 800;
       color: var(--ink-dark);
+      animation: fadeSlideUp 0.2s ease-out;
     }
 
     .selected-barrio-badge.visible {
@@ -799,6 +890,7 @@
       display: none;
       flex-direction: column;
       gap: 4px;
+      animation: fadeSlideUp 0.22s ease-out;
     }
 
     .street-input-group.visible {
@@ -841,13 +933,19 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 3px 3px 0 var(--ink-dark);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s;
     }
 
     .checkout-wa-btn:hover {
       background-color: var(--green-wa-dark);
+      transform: translateY(-2px);
     }
 
-    /* Notificación rápida al agregar */
+    .checkout-wa-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    /* Notificación rápida al agregar con animación elástica */
     .toast {
       position: fixed;
       top: 72px;
@@ -862,12 +960,14 @@
       box-shadow: 3px 3px 0 var(--ink-dark);
       z-index: 3000;
       opacity: 0;
+      transform: translateY(-16px) scale(0.9);
       pointer-events: none;
-      transition: opacity 0.2s;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .toast.show {
       opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     @media (max-width: 600px) {
@@ -884,7 +984,6 @@
   <header>
     <div class="header-left">
       <div class="logo-box">
-        <!-- CAMBIA EL ENLACE DE src POR LA URL DE TU LOGO -->
         <img 
           src="http://imgfz.com/i/QdMJ5na.png" 
           alt="Logo Pamper's King"
@@ -926,7 +1025,7 @@
   </a>
 
   <!-- BOTÓN CIRCULAR DEL CARRITO EN LA ESQUINA INFERIOR DERECHA -->
-  <button class="cart-circle-btn" onclick="toggleCart()" aria-label="Abrir mi pedido" title="Ver mi pedido">
+  <button class="cart-circle-btn" id="cart-circle-btn" onclick="toggleCart()" aria-label="Abrir mi pedido" title="Ver mi pedido">
     <svg viewBox="0 0 24 24">
       <circle cx="9" cy="21" r="1.5"></circle>
       <circle cx="20" cy="21" r="1.5"></circle>
@@ -959,7 +1058,6 @@
           </select>
 
           <div class="address-box" id="address-box">
-            <!-- Paso 1: Buscador de barrio -->
             <div class="barrio-search-wrapper" id="barrio-search-wrapper">
               <input 
                 type="text" 
@@ -970,13 +1068,11 @@
                 onfocus="openBarrioDropdown()">
             </div>
 
-            <!-- Barrio seleccionado -->
             <div class="selected-barrio-badge" id="selected-barrio-badge">
               <span id="selected-barrio-text"></span>
               <button type="button" class="change-barrio-btn" onclick="resetBarrioSelection()">Cambiar</button>
             </div>
 
-            <!-- Paso 2: Dirección (se muestra al seleccionar un barrio) -->
             <div class="street-input-group" id="street-input-group">
               <input type="text" id="cust-address" placeholder="📍 Ahora escribí tu dirección (calle, altura, piso/depto)...">
             </div>
@@ -1009,9 +1105,7 @@
     const TRANSFER_ALIAS = "PAMPERSKING";
 
     const BARRIOS_DATA = [
-      // $3000
       { name: "Zona Centro", price: 3000 },
-      // $4000
       { name: "Reserva Este", price: 4000 },
       { name: "Santa Teresita", price: 4000 },
       { name: "General Belgrano", price: 4000 },
@@ -1025,7 +1119,6 @@
       { name: "Puigbó", price: 4000 },
       { name: "San Martin Oeste", price: 4000 },
       { name: "San Martin Este", price: 4000 },
-      // $5000
       { name: "Tiro Federal", price: 5000 },
       { name: "Ginés Benitez", price: 5000 },
       { name: "Adolfo Arce", price: 5000 },
@@ -1450,7 +1543,42 @@
       return selectEl && selectEl.value === "Envío a domicilio";
     }
 
-    /* ================= POSICIONAMIENTO SUPERPUESTO DEL BUSCADOR DE BARRIOS ================= */
+    function triggerCartAnimation() {
+      const btn = document.getElementById("cart-circle-btn");
+      const badge = document.getElementById("circle-cart-count");
+      if (btn) {
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+      }
+      if (badge) {
+        badge.classList.remove("bump");
+        void badge.offsetWidth;
+        badge.classList.add("bump");
+      }
+    }
+
+    function initScrollReveal() {
+      const cards = document.querySelectorAll(".dish-card");
+      if (!("IntersectionObserver" in window)) {
+        cards.forEach(c => c.classList.add("reveal"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add("reveal");
+            }, (idx % 4) * 60);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+
+      cards.forEach(card => observer.observe(card));
+    }
+
     function positionBarrioDropdown() {
       const input = document.getElementById("barrio-search-input");
       const dropdown = document.getElementById("barrio-dropdown");
@@ -1640,6 +1768,7 @@
           </div>
         </section>
       `).join('');
+      initScrollReveal();
     }
 
     function addToCart(name, basePrice, isPizza) {
@@ -1658,6 +1787,7 @@
         });
       }
       updateCartUI();
+      triggerCartAnimation();
       showToast(`+1 ${name}`);
     }
 
@@ -1667,6 +1797,7 @@
         cart.splice(index, 1);
       }
       updateCartUI();
+      triggerCartAnimation();
     }
 
     function updatePreference(index, value) {
@@ -1847,6 +1978,8 @@
     function showToast(text) {
       const toast = document.getElementById("toast");
       toast.textContent = text;
+      toast.classList.remove("show");
+      void toast.offsetWidth;
       toast.classList.add("show");
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.remove("show"), 1800);
