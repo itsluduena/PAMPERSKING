@@ -756,7 +756,7 @@
       color: #ffffff;
       border-top: 3px solid var(--ink-dark);
       padding: 14px 16px;
-      max-height: 62vh;
+      max-height: 64vh;
       overflow-y: auto;
     }
 
@@ -767,7 +767,7 @@
       margin-bottom: 12px;
     }
 
-    .customer-fields input, .customer-fields select {
+    .customer-fields input[type="text"] {
       width: 100%;
       padding: 9px 12px;
       border: 2px solid var(--ink-dark);
@@ -777,6 +777,77 @@
       font-weight: 600;
       background-color: #ffffff;
       color: var(--ink-dark);
+    }
+
+    /* ================= CHECKS DE MODALIDAD DE ENTREGA ================= */
+    .delivery-checks-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .delivery-check-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink-dark);
+      transition: background-color 0.15s, color 0.15s, transform 0.15s;
+      user-select: none;
+    }
+
+    .delivery-check-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .custom-check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid var(--ink-dark);
+      background-color: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: transparent;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .delivery-check-card.selected {
+      background-color: var(--red-brand);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .delivery-check-card.selected .custom-check-box {
+      background-color: #ffffff;
+      color: var(--red-brand);
+      border-color: var(--ink-dark);
+    }
+
+    .delivery-check-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .delivery-check-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.85;
     }
 
     /* ================= BUSCADOR DE BARRIOS ================= */
@@ -999,11 +1070,11 @@
   <!-- NAVEGACIÓN POR CATEGORÍAS (ÚNICO BANNER FIJO AL DESPLAZAR) -->
   <div class="nav-wrapper" id="nav-wrapper">
     <nav class="nav-list">
-      <a href="#sec-sandwiches" class="nav-pill active">🍔 Sándwiches</a>
+      <a href="#sec-pizzas" class="nav-pill active">🍕 Pizzas</a>
+      <a href="#sec-sandwiches" class="nav-pill">🍔 Sándwiches</a>
       <a href="#sec-especiales" class="nav-pill">👑 Especiales & Al Plato</a>
       <a href="#sec-miga" class="nav-pill">🥪 Miga & Tostados</a>
       <a href="#sec-papas" class="nav-pill">🍟 Papas</a>
-      <a href="#sec-pizzas" class="nav-pill">🍕 Pizzas</a>
       <a href="#sec-bebidas" class="nav-pill">🥤 Bebidas</a>
     </nav>
   </div>
@@ -1053,10 +1124,26 @@
       <div class="cart-footer" id="cart-footer" style="display: none;">
         <div class="customer-fields">
           <input type="text" id="cust-name" placeholder="Tu nombre (Ej: Juan)">
-          <select id="cust-delivery" onchange="handleDeliveryChange()">
-            <option value="Retiro en el local">Retiro en el local (Sin cargo)</option>
-            <option value="Envío a domicilio">Envío a domicilio (Elegir barrio)</option>
-          </select>
+
+          <div class="delivery-checks-group">
+            <label class="delivery-check-card" id="label-retiro">
+              <input type="radio" name="delivery-mode" value="Retiro en el local" onchange="handleDeliveryChange()">
+              <span class="custom-check-box">✓</span>
+              <span class="delivery-check-text">
+                <span>Retiro en local</span>
+                <span class="delivery-check-sub">Sin cargo</span>
+              </span>
+            </label>
+
+            <label class="delivery-check-card" id="label-envio">
+              <input type="radio" name="delivery-mode" value="Envío a domicilio" onchange="handleDeliveryChange()">
+              <span class="custom-check-box">✓</span>
+              <span class="delivery-check-text">
+                <span>Envío a domicilio</span>
+                <span class="delivery-check-sub">Elegir barrio</span>
+              </span>
+            </label>
+          </div>
 
           <div class="address-box" id="address-box">
             <div class="barrio-search-wrapper" id="barrio-search-wrapper">
@@ -1113,26 +1200,19 @@
       { name: "Don Orione (Ensanche Sur)", price: 4000 },
       { name: "Primero de Mayo (Ensanche Sur)", price: 4000 },
       { name: "Oro Blanco (Ensanche Sur)", price: 4000 },
-      { name: "Sarmiento", price: 4000 },
       { name: "Yapeyu", price: 4000 },
       { name: "Santa Helena", price: 4000 },
       { name: "Jose Codesal Piñeiro", price: 4000 },
       { name: "Puigbó", price: 4000 },
       { name: "San Martin Oeste", price: 4000 },
       { name: "San Martin Este", price: 4000 },
+      { name: "Lamadrid", price: 4000 },
       { name: "Tiro Federal", price: 5000 },
-      { name: "Ginés Benitez", price: 5000 },
-      { name: "Adolfo Arce", price: 5000 },
-      { name: "Evita", price: 5000 },
       { name: "Barrio Nuevo", price: 5000 },
-      { name: "Matadero", price: 5000 },
-      { name: "Mitre", price: 5000 },
-      { name: "Aero Club", price: 5000 },
       { name: "Santa Rita", price: 5000 },
       { name: "La Esperanza", price: 5000 },
       { name: "San Cayetano", price: 5000 },
       { name: "Antonio Zafra", price: 5000 },
-      { name: "Lamadrid", price: 5000 },
       { name: "Loma Linda", price: 5000 },
       { name: "San José", price: 5000 },
       { name: "Monseñor de Carlo", price: 5000 },
@@ -1168,161 +1248,6 @@
     const PIZZA_GRANDE_LABEL = "Grande (1/2mt, 50cm = 10 Porciones)";
 
     const menuData = [
-      {
-        id: "sec-sandwiches",
-        title: "Sándwiches",
-        note: "Solo cambia el bife (Hamburguesa, Lomo o Milanesa)",
-        items: [
-          {
-            name: "Común",
-            desc: "Lechuga, tomate, queso y mayonesa.",
-            variants: [
-              { label: "Hamburguesa", price: 9000 },
-              { label: "Lomo", price: 11000 },
-              { label: "Milanesa", price: 12000 }
-            ]
-          },
-          {
-            name: "Napole",
-            desc: "Lechuga, tomate, queso, mayonesa y jamón cocido.",
-            variants: [
-              { label: "Hamburguesa", price: 10000 },
-              { label: "Lomo", price: 11500 },
-              { label: "Milanesa", price: 12500 }
-            ]
-          },
-          {
-            name: "Especial",
-            desc: "Lechuga, mayonesa, tomate, queso y huevo.",
-            variants: [
-              { label: "Hamburguesa", price: 11000 },
-              { label: "Lomo", price: 12000 },
-              { label: "Milanesa", price: 13000 }
-            ]
-          },
-          {
-            name: "Americanos",
-            desc: "Lechuga, tomate, queso, mayonesa, huevos, aceitunas, ajíes y morrones.",
-            variants: [
-              { label: "Hamburguesa", price: 12000 },
-              { label: "Lomo", price: 13000 },
-              { label: "Milanesa", price: 14000 }
-            ]
-          },
-          {
-            name: "Lomo Criollo",
-            desc: "Dos bifes con pan común. ¡RIQUÍSIMO!",
-            variants: [
-              { label: "Común", price: 16000 },
-              { label: "Napole", price: 17000 },
-              { label: "Especial", price: 19000 }
-            ]
-          },
-          {
-            name: "Criollos de Mila",
-            desc: "Sándwich criollo abundante con milanesa.",
-            variants: [
-              { label: "Común", price: 18000 },
-              { label: "Napo", price: 19000 },
-              { label: "Especial", price: 21000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "sec-especiales",
-        title: "Especialidades de la Casa",
-        note: "Creaciones exclusivas y platos gigantes",
-        items: [
-          {
-            name: "Master Sándwiches al Plato (Exclusivo)",
-            desc: "Lechuga, tomate, queso, mayonesa, huevos, jamón, aceitunas, morrones, zanahorias, remolacha, porotos, arveja y papas fritas.",
-            special: true,
-            variants: [
-              { label: "Hamburguesa", price: 14000 },
-              { label: "Lomo", price: 16000 },
-              { label: "Milanesa", price: 19000 }
-            ]
-          },
-          {
-            name: "Milanesa Pamper Gigante",
-            desc: "Dos milanesas grandes, 2 huevos, queso, jamón, tres rodajas de tomate, lechuga, mostaza, pan y porción de papas fritas.",
-            quote: "“Vos solo no lo terminás... ¡es para dos!”",
-            special: true,
-            variants: [
-              { label: "Entera (Para dos)", price: 25000 },
-              { label: "Media (1/2)", price: 15000 }
-            ]
-          },
-          {
-            name: "Barroluco — ¡Único!",
-            desc: "Nuestra creación: Igual al triple, más 2 bifes de lomo.",
-            special: true,
-            variants: [
-              { label: "Unidad", price: 18000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "sec-miga",
-        title: "Sándwiches de Miga y Tostados",
-        note: "Frescos y tostados a la plancha",
-        items: [
-          {
-            name: "Sándwich de Atún",
-            desc: "Queso, tomates en rodajas y mayonesa.",
-            variants: [{ label: "Unidad", price: 11000 }]
-          },
-          {
-            name: "Sándwich de Miga",
-            desc: "Queso, jamón cocido y mayonesa.",
-            variants: [{ label: "Unidad", price: 10000 }]
-          },
-          {
-            name: "Triple Común",
-            desc: "Queso, jamón, mayonesa, tomate y lechuga.",
-            variants: [{ label: "Unidad", price: 11000 }]
-          },
-          {
-            name: "Triple Americano",
-            desc: "Queso, jamón, mayonesa, tomate, lechuga, ajíes, morrones y aceitunas.",
-            variants: [{ label: "Unidad", price: 12000 }]
-          },
-          {
-            name: "Frío Vegetariano",
-            desc: "Mayonesa, queso y morrones.",
-            variants: [{ label: "Unidad", price: 10000 }]
-          },
-          {
-            name: "Tostado Carlito (a la plancha)",
-            desc: "Clásico carlito dorado a la plancha.",
-            variants: [{ label: "Unidad", price: 11000 }]
-          },
-          {
-            name: "Tostado Triple (Común)",
-            desc: "Triple tostado calentito.",
-            variants: [{ label: "Unidad", price: 12000 }]
-          },
-          {
-            name: "Tostado Triple (Americano)",
-            desc: "Triple americano tostado.",
-            variants: [{ label: "Unidad", price: 13000 }]
-          }
-        ]
-      },
-      {
-        id: "sec-papas",
-        title: "Papas",
-        note: "Acompañamientos crocantes",
-        items: [
-          {
-            name: "Papas Rejillas",
-            desc: "Porción de papas rejillas crocantes (consultar adicional con queso cheddar).",
-            variants: [{ label: "Porción", price: 5000 }]
-          }
-        ]
-      },
       {
         id: "sec-pizzas",
         title: "Pizzas",
@@ -1520,9 +1445,164 @@
         ]
       },
       {
+        id: "sec-sandwiches",
+        title: "Sándwiches",
+        note: "Solo cambia el bife (Hamburguesa, Lomo o Milanesa)",
+        items: [
+          {
+            name: "Común",
+            desc: "Lechuga, tomate, queso y mayonesa.",
+            variants: [
+              { label: "Hamburguesa", price: 9000 },
+              { label: "Lomo", price: 11000 },
+              { label: "Milanesa", price: 12000 }
+            ]
+          },
+          {
+            name: "Napole",
+            desc: "Lechuga, tomate, queso, mayonesa y jamón cocido.",
+            variants: [
+              { label: "Hamburguesa", price: 10000 },
+              { label: "Lomo", price: 11500 },
+              { label: "Milanesa", price: 12500 }
+            ]
+          },
+          {
+            name: "Especial",
+            desc: "Lechuga, mayonesa, tomate, queso y huevo.",
+            variants: [
+              { label: "Hamburguesa", price: 11000 },
+              { label: "Lomo", price: 12000 },
+              { label: "Milanesa", price: 13000 }
+            ]
+          },
+          {
+            name: "Americanos",
+            desc: "Lechuga, tomate, queso, mayonesa, huevos, aceitunas, ajíes y morrones.",
+            variants: [
+              { label: "Hamburguesa", price: 12000 },
+              { label: "Lomo", price: 13000 },
+              { label: "Milanesa", price: 14000 }
+            ]
+          },
+          {
+            name: "Lomo Criollo",
+            desc: "Dos bifes con pan común. ¡RIQUÍSIMO!",
+            variants: [
+              { label: "Común", price: 16000 },
+              { label: "Napole", price: 17000 },
+              { label: "Especial", price: 19000 }
+            ]
+          },
+          {
+            name: "Criollos de Mila",
+            desc: "Sándwich criollo abundante con milanesa.",
+            variants: [
+              { label: "Común", price: 18000 },
+              { label: "Napo", price: 19000 },
+              { label: "Especial", price: 21000 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-especiales",
+        title: "Especialidades de la Casa",
+        note: "Creaciones exclusivas y platos gigantes",
+        items: [
+          {
+            name: "Master Sándwiches al Plato (Exclusivo)",
+            desc: "Lechuga, tomate, queso, mayonesa, huevos, jamón, aceitunas, morrones, zanahorias, remolacha, porotos, arveja y papas fritas.",
+            special: true,
+            variants: [
+              { label: "Hamburguesa", price: 14000 },
+              { label: "Lomo", price: 16000 },
+              { label: "Milanesa", price: 19000 }
+            ]
+          },
+          {
+            name: "Milanesa Pamper Gigante",
+            desc: "Dos milanesas grandes, 2 huevos, queso, jamón, tres rodajas de tomate, lechuga, mostaza, pan y porción de papas fritas.",
+            quote: "“Vos solo no lo terminás... ¡es para dos!”",
+            special: true,
+            variants: [
+              { label: "Entera (Para dos)", price: 25000 },
+              { label: "Media (1/2)", price: 15000 }
+            ]
+          },
+          {
+            name: "Barroluco — ¡Único!",
+            desc: "Nuestra creación: Igual al triple, más 2 bifes de lomo.",
+            special: true,
+            variants: [
+              { label: "Unidad", price: 18000 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-miga",
+        title: "Sándwiches de Miga y Tostados",
+        note: "Frescos y tostados a la plancha",
+        items: [
+          {
+            name: "Sándwich de Atún",
+            desc: "Queso, tomates en rodajas y mayonesa.",
+            variants: [{ label: "Unidad", price: 11000 }]
+          },
+          {
+            name: "Sándwich de Miga",
+            desc: "Queso, jamón cocido y mayonesa.",
+            variants: [{ label: "Unidad", price: 10000 }]
+          },
+          {
+            name: "Triple Común",
+            desc: "Queso, jamón, mayonesa, tomate y lechuga.",
+            variants: [{ label: "Unidad", price: 11000 }]
+          },
+          {
+            name: "Triple Americano",
+            desc: "Queso, jamón, mayonesa, tomate, lechuga, ajíes, morrones y aceitunas.",
+            variants: [{ label: "Unidad", price: 12000 }]
+          },
+          {
+            name: "Frío Vegetariano",
+            desc: "Mayonesa, queso y morrones.",
+            variants: [{ label: "Unidad", price: 10000 }]
+          },
+          {
+            name: "Tostado Carlito (a la plancha)",
+            desc: "Clásico carlito dorado a la plancha.",
+            variants: [{ label: "Unidad", price: 11000 }]
+          },
+          {
+            name: "Tostado Triple (Común)",
+            desc: "Triple tostado calentito.",
+            variants: [{ label: "Unidad", price: 12000 }]
+          },
+          {
+            name: "Tostado Triple (Americano)",
+            desc: "Triple americano tostado.",
+            variants: [{ label: "Unidad", price: 13000 }]
+          }
+        ]
+      },
+      {
+        id: "sec-papas",
+        title: "Papas",
+        note: "Acompañamientos crocantes",
+        items: [
+          {
+            name: "Papas Rejillas",
+            desc: "Porción de papas rejillas crocantes (consultar adicional con queso cheddar).",
+            variants: [{ label: "Porción", price: 5000 }]
+          }
+        ]
+      },
+      {
         id: "sec-bebidas",
         title: "Bebidas",
-        note: "Gaseosas, cervezas y aguas bien frías",
+        note: "Gaseosas, cervezas, vinos y aguas",
         items: [
           {
             name: "Gaseosas",
@@ -1547,6 +1627,13 @@
             desc: "Consultá disponibilidad y variedades al momento de pedir.",
             variants: [
               { label: "Consulta", price: 0 }
+            ]
+          },
+          {
+            name: "Vinos",
+            desc: "Precio y variedad a consultar al momento de confirmar el pedido.",
+            variants: [
+              { label: "Variedad a consultar", price: 0 }
             ]
           },
           {
@@ -1586,9 +1673,13 @@
       return item.basePrice + extrasSum;
     }
 
+    function getSelectedDeliveryMode() {
+      const checked = document.querySelector('input[name="delivery-mode"]:checked');
+      return checked ? checked.value : "";
+    }
+
     function isDeliverySelected() {
-      const selectEl = document.getElementById("cust-delivery");
-      return selectEl && selectEl.value === "Envío a domicilio";
+      return getSelectedDeliveryMode() === "Envío a domicilio";
     }
 
     function triggerCartAnimation() {
@@ -1739,7 +1830,15 @@
     });
 
     function handleDeliveryChange() {
-      const isDelivery = isDeliverySelected();
+      const mode = getSelectedDeliveryMode();
+      const isDelivery = mode === "Envío a domicilio";
+      const isPickup = mode === "Retiro en el local";
+
+      const labelRetiro = document.getElementById("label-retiro");
+      const labelEnvio = document.getElementById("label-envio");
+      if (labelRetiro) labelRetiro.classList.toggle("selected", isPickup);
+      if (labelEnvio) labelEnvio.classList.toggle("selected", isDelivery);
+
       const addressBox = document.getElementById("address-box");
       const deliveryLine = document.getElementById("delivery-line");
 
@@ -1959,9 +2058,14 @@
       if (cart.length === 0) return;
 
       const custName = document.getElementById("cust-name").value.trim();
-      const isDelivery = isDeliverySelected();
-      const deliveryType = isDelivery ? "Envío a domicilio" : "Retiro en el local";
+      const deliveryType = getSelectedDeliveryMode();
+      const isDelivery = deliveryType === "Envío a domicilio";
       const address = document.getElementById("cust-address").value.trim();
+
+      if (!deliveryType) {
+        showToast("⚠️ Marcá Retiro en local o Envío a domicilio");
+        return;
+      }
 
       if (isDelivery && !selectedBarrio) {
         showToast("⚠️ Por favor seleccioná tu barrio");
